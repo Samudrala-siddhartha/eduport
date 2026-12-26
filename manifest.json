@@ -1,0 +1,61 @@
+{
+  "name": "EduPort",
+  "short_name": "EduPort",
+  "description": "Educational Portfolio Platform — Multi-role authentication, document management, skill gap analysis, and opportunity tracking.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "theme_color": "#1a1a1a",
+  "background_color": "#f0f0f0",
+  "orientation": "portrait-primary",
+  "display_override": ["standalone", "window-controls-overlay"],
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Go to your EduPort dashboard",
+      "url": "/_shell/dashboard",
+      "icons": [
+        {
+          "src": "favicon.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "short_name": "Profile",
+      "description": "Manage your profile and onboarding",
+      "url": "/_shell/profile",
+      "icons": [
+        {
+          "src": "favicon.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Certificates",
+      "short_name": "Certificates",
+      "description": "View and manage your certificates",
+      "url": "/_shell/certificates",
+      "icons": [
+        {
+          "src": "favicon.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}

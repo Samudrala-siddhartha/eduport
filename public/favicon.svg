@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">EduPort</title>
+  <rect x="12" y="12" width="232" height="232" rx="58" fill="#143D44"/>
+  <rect x="14" y="14" width="228" height="228" rx="56" fill="none" stroke="#F7F5F0" stroke-opacity=".3" stroke-width="3"/>
+  <path d="M128 132c-24-18-50-24-78-18v69c29-7 55-1 78 15 23-16 49-22 78-15v-69c-28-6-54 0-78 18Z" fill="#F7F5F0"/>
+  <path d="M128 132v66M66 138c15-2 29 2 43 10M66 158c15-2 29 2 43 10M190 138c-15-2-29 2-43 10M190 158c-15-2-29 2-43 10" fill="none" stroke="#1F5C66" stroke-linecap="round" stroke-width="6"/>
+  <path d="M128 132c0-16-2-29 0-45" fill="none" stroke="#A88A50" stroke-linecap="round" stroke-width="8"/>
+  <path d="m128 51 6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1 6-14Z" fill="#D8B873"/>
+</svg>

@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793206117627,
+      "tag": "0000_eduport_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793884732079,
+      "tag": "0001_lock_down_user_data_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795312515099,
+      "tag": "0002_secure_portfolio_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795550000000,
+      "tag": "0003_harden_portfolio_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795550100000,
+      "tag": "0004_evidence_storage",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795550200000,
+      "tag": "0005_ai_usage",
+      "breakpoints": true
+    }
+  ]
+}
