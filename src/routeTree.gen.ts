@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShellAdminRouteImport } from './routes/_shell.admin'
+import { Route as ShellCareerIntelligenceRouteImport } from './routes/_shell.career-intelligence'
 import { Route as ShellCertificatesRouteImport } from './routes/_shell.certificates'
 import { Route as ShellCredentialsRouteImport } from './routes/_shell.credentials'
 import { Route as ShellDashboardRouteImport } from './routes/_shell.dashboard'
@@ -77,6 +78,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const ShellAdminRoute = ShellAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => ShellRoute,
+} as any)
+const ShellCareerIntelligenceRoute = ShellCareerIntelligenceRouteImport.update({
+  id: '/career-intelligence',
+  path: '/career-intelligence',
   getParentRoute: () => ShellRoute,
 } as any)
 const ShellCertificatesRoute = ShellCertificatesRouteImport.update({
@@ -257,6 +263,7 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof ShellAdminRouteWithChildren
+  '/career-intelligence': typeof ShellCareerIntelligenceRoute
   '/certificates': typeof ShellCertificatesRoute
   '/credentials': typeof ShellCredentialsRoute
   '/dashboard': typeof ShellDashboardRoute
@@ -298,6 +305,7 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/admin': typeof ShellAdminRouteWithChildren
+  '/career-intelligence': typeof ShellCareerIntelligenceRoute
   '/certificates': typeof ShellCertificatesRoute
   '/credentials': typeof ShellCredentialsRoute
   '/dashboard': typeof ShellDashboardRoute
@@ -341,6 +349,7 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_shell/admin': typeof ShellAdminRouteWithChildren
+  '/_shell/career-intelligence': typeof ShellCareerIntelligenceRoute
   '/_shell/certificates': typeof ShellCertificatesRoute
   '/_shell/credentials': typeof ShellCredentialsRoute
   '/_shell/dashboard': typeof ShellDashboardRoute
@@ -384,6 +393,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/admin'
+    | '/career-intelligence'
     | '/certificates'
     | '/credentials'
     | '/dashboard'
@@ -425,6 +435,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/admin'
+    | '/career-intelligence'
     | '/certificates'
     | '/credentials'
     | '/dashboard'
@@ -467,6 +478,7 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/reset-password'
     | '/_shell/admin'
+    | '/_shell/career-intelligence'
     | '/_shell/certificates'
     | '/_shell/credentials'
     | '/_shell/dashboard'
@@ -554,6 +566,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof ShellAdminRouteImport
+      parentRoute: typeof ShellRoute
+    }
+    '/_shell/career-intelligence': {
+      id: '/_shell/career-intelligence'
+      path: '/career-intelligence'
+      fullPath: '/career-intelligence'
+      preLoaderRoute: typeof ShellCareerIntelligenceRouteImport
       parentRoute: typeof ShellRoute
     }
     '/_shell/certificates': {
@@ -872,6 +891,7 @@ const ShellSkillsRouteWithChildren = ShellSkillsRoute._addFileChildren(
 
 interface ShellRouteChildren {
   ShellAdminRoute: typeof ShellAdminRouteWithChildren
+  ShellCareerIntelligenceRoute: typeof ShellCareerIntelligenceRoute
   ShellCertificatesRoute: typeof ShellCertificatesRoute
   ShellCredentialsRoute: typeof ShellCredentialsRoute
   ShellDashboardRoute: typeof ShellDashboardRoute
@@ -897,6 +917,7 @@ interface ShellRouteChildren {
 
 const ShellRouteChildren: ShellRouteChildren = {
   ShellAdminRoute: ShellAdminRouteWithChildren,
+  ShellCareerIntelligenceRoute: ShellCareerIntelligenceRoute,
   ShellCertificatesRoute: ShellCertificatesRoute,
   ShellCredentialsRoute: ShellCredentialsRoute,
   ShellDashboardRoute: ShellDashboardRoute,

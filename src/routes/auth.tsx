@@ -33,7 +33,6 @@ import {
   type SignUpInput,
 } from "@/features/auth/schema";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { rateLimit, AUTH_RATE_LIMIT, SIGNUP_RATE_LIMIT } from "@/lib/rate-limit";
 
 export const Route = createFileRoute("/auth")({
@@ -74,18 +73,21 @@ const ROLE_OPTIONS: Record<
 };
 
 function SocialButtons() {
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const [socialError, setSocialError] = useState<string | null>(null);
 
-  const start = async (provider: "google" | "lovable") => {
-    setBusy(provider);
+  const startGoogle = async () => {
+    setBusy(true);
     setSocialError(null);
-    const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: window.location.origin,
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/auth`,
+      },
     });
-    if (result && "error" in result && result.error) {
-      setSocialError("Could not start sign-in. Please try again.");
-      setBusy(null);
+    if (error) {
+      setSocialError(error.message || "Could not start Google sign-in. Please try again.");
+      setBusy(false);
     }
   };
 
@@ -96,26 +98,15 @@ function SocialButtons() {
           {socialError}
         </Alert>
       ) : null}
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
-        <Button
-          variant="outlined"
-          fullWidth
-          disabled={busy !== null}
-          onClick={() => void start("google")}
-          sx={{ textTransform: "none", fontWeight: 600 }}
-        >
-          {busy === "google" ? "Connecting…" : "Continue with Google"}
-        </Button>
-        <Button
-          variant="outlined"
-          fullWidth
-          disabled={busy !== null}
-          onClick={() => void start("lovable")}
-          sx={{ textTransform: "none", fontWeight: 600 }}
-        >
-          {busy === "lovable" ? "Connecting…" : "Sign in with Lovable"}
-        </Button>
-      </Stack>
+      <Button
+        variant="outlined"
+        fullWidth
+        disabled={busy}
+        onClick={() => void startGoogle()}
+        sx={{ textTransform: "none", fontWeight: 600 }}
+      >
+        {busy ? "Connecting…" : "Continue with Google"}
+      </Button>
     </Box>
   );
 }
